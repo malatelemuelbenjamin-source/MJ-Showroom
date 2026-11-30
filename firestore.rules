@@ -30,7 +30,9 @@ service cloud.firestore {
     }
 
     function isBootstrappedOwner() {
-      return isVerifiedUser() && request.auth.token.email == 'lemuelbenjamin.malate@gmail.com';
+      return isVerifiedUser() &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'lemuelbenjamin.malate@gmail.com';
     }
 
     function hasUserDoc() {
@@ -444,9 +446,9 @@ service cloud.firestore {
       allow delete: if isValidId(categoryId) && isAdmin();
     }
 
-    // 3. Products (public read for published; admin CRUD; safe viewCount increment)
+    // 3. Products (public read for published; admin CRUD; staff stock adjust; safe viewCount increment)
     match /products/{productId} {
-      allow get: if isValidId(productId) && (existing().publicationStatus == 'published' || isStaff());
+      allow get: if isValidId(productId) && (resource == null || existing().publicationStatus == 'published' || isStaff());
       allow list: if resource.data.publicationStatus == 'published' || isStaff();
       allow create: if isValidId(productId) && isAdmin() && isValidProduct(incoming()) &&
         incoming().createdAt == request.time && incoming().updatedAt == request.time;
@@ -454,6 +456,8 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         (
           (isAdmin() && incoming().updatedAt == request.time) ||
+          (isStaff() && incoming().updatedAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['stockQuantity', 'availabilityStatus', 'updatedAt'])) ||
           (existing().publicationStatus == 'published' &&
             incoming().diff(existing()).affectedKeys().hasOnly(['viewCount']) &&
             incoming().viewCount == (('viewCount' in existing() ? existing().viewCount : 0) + 1))
@@ -463,7 +467,7 @@ service cloud.firestore {
 
     // 4. Services (public read for published; admin CRUD)
     match /services/{serviceId} {
-      allow get: if isValidId(serviceId) && (existing().publicationStatus == 'published' || isStaff());
+      allow get: if isValidId(serviceId) && (resource == null || existing().publicationStatus == 'published' || isStaff());
       allow list: if resource.data.publicationStatus == 'published' || isStaff();
       allow create: if isValidId(serviceId) && isAdmin() && isValidService(incoming()) &&
         incoming().createdAt == request.time && incoming().updatedAt == request.time;
@@ -474,7 +478,7 @@ service cloud.firestore {
 
     // 5. Portfolio Items (public read for published; admin CRUD)
     match /portfolioItems/{itemId} {
-      allow get: if isValidId(itemId) && (existing().publicationStatus == 'published' || isStaff());
+      allow get: if isValidId(itemId) && (resource == null || existing().publicationStatus == 'published' || isStaff());
       allow list: if resource.data.publicationStatus == 'published' || isStaff();
       allow create: if isValidId(itemId) && isAdmin() && isValidPortfolioItem(incoming()) &&
         incoming().createdAt == request.time && incoming().updatedAt == request.time;
@@ -594,11 +598,11 @@ service cloud.firestore {
       allow delete: if isValidId(projectId) && isAdmin();
     }
 
-    // 11. Inventory Movements (Admin write, Staff read)
+    // 11. Inventory Movements (Staff/Admin append-only)
     match /inventoryMovements/{movementId} {
       allow get: if isValidId(movementId) && isStaff();
       allow list: if isStaff();
-      allow create: if isValidId(movementId) && isAdmin() && isValidInventoryMovement(incoming()) &&
+      allow create: if isValidId(movementId) && isStaff() && isValidInventoryMovement(incoming()) &&
         incoming().createdAt == request.time;
       allow update, delete: if false;
     }
@@ -673,7 +677,7 @@ service cloud.firestore {
 
     // 17. Testimonials (Public read for published; Admin CRUD)
     match /testimonials/{testimonialId} {
-      allow get: if isValidId(testimonialId) && (existing().published == true || isAdmin());
+      allow get: if isValidId(testimonialId) && (resource == null || existing().published == true || isAdmin());
       allow list: if resource.data.published == true || isAdmin();
       allow create: if isValidId(testimonialId) && isAdmin() && isValidTestimonial(incoming()) &&
         incoming().createdAt == request.time;

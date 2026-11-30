@@ -1,11 +1,13 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
   type User,
@@ -50,14 +52,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserRecord | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const syncInFlightRef = useRef<Map<string, Promise<UserRecord | null>>>(new Map());
 
-  const syncUserProfile = async (firebaseUser: User): Promise<UserRecord | null> => {
+  const performSyncUserProfile = async (
+    firebaseUser: User,
+    overrides?: { displayName?: string; phone?: string }
+  ): Promise<UserRecord | null> => {
     const userRef = doc(db, 'users', firebaseUser.uid);
     const isBootstrappedOwner =
       firebaseUser.emailVerified &&
       firebaseUser.email?.toLowerCase() === BOOTSTRAPPED_OWNER_EMAIL.toLowerCase();
 
     try {
+      await firebaseUser.getIdToken();
       const snap = await getDoc(userRef);
       if (snap.exists()) {
         const data = snap.data() as Omit<UserRecord, 'id'>;
@@ -68,25 +75,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       const initialRole: UserRole = isBootstrappedOwner ? 'OWNER' : 'CUSTOMER';
+      const displayName = (
+        overrides?.displayName ||
+        firebaseUser.displayName ||
+        firebaseUser.email?.split('@')[0] ||
+        'Customer'
+      )
+        .trim()
+        .slice(0, 120) || 'Customer';
+      const phone = (overrides?.phone || '').trim().slice(0, 40);
+      const email = (firebaseUser.email || 'user@example.com').trim().slice(0, 254);
+
       const newDoc = {
         uid: firebaseUser.uid,
-        email: (firebaseUser.email || 'user@example.com').slice(0, 254),
-        displayName: (firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Customer').slice(0, 120),
+        email,
+        displayName,
         role: initialRole,
-        phone: '',
+        phone,
         address: '',
         isActive: true,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       };
-      await setDoc(userRef, newDoc);
+
+      try {
+        await setDoc(userRef, newDoc);
+      } catch (writeErr) {
+        // If another tab or concurrent listener created the user document first, read it instead of failing
+        const retrySnap = await getDoc(userRef);
+        if (retrySnap.exists()) {
+          const data = retrySnap.data() as Omit<UserRecord, 'id'>;
+          const effectiveRole: UserRole = isBootstrappedOwner ? 'OWNER' : data.role;
+          const record: UserRecord = { id: retrySnap.id, ...data, role: effectiveRole };
+          setProfile(record);
+          return record;
+        }
+        throw writeErr;
+      }
+
       const created: UserRecord = {
         id: firebaseUser.uid,
         uid: newDoc.uid,
         email: newDoc.email,
         displayName: newDoc.displayName,
         role: initialRole,
-        phone: '',
+        phone,
         address: '',
         isActive: true,
       };
@@ -108,7 +141,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const syncUserProfile = (
+    firebaseUser: User,
+    overrides?: { displayName?: string; phone?: string }
+  ): Promise<UserRecord | null> => {
+    const existingPromise = syncInFlightRef.current.get(firebaseUser.uid);
+    if (existingPromise) {
+      return existingPromise;
+    }
+    const promise = performSyncUserProfile(firebaseUser, overrides).finally(() => {
+      syncInFlightRef.current.delete(firebaseUser.uid);
+    });
+    syncInFlightRef.current.set(firebaseUser.uid, promise);
+    return promise;
+  };
+
   useEffect(() => {
+    void getRedirectResult(auth)
+      .then((res) => {
+        if (res?.user) {
+          void syncUserProfile(res.user);
+        }
+      })
+      .catch(() => {
+        // Ignore stale redirect errors on initial load
+      });
+
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       if (firebaseUser) {
@@ -122,9 +180,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signInWithGoogle = async () => {
-    const result = await signInWithPopup(auth, googleProvider);
-    if (result.user) {
-      await syncUserProfile(result.user);
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      if (result.user) {
+        await syncUserProfile(result.user);
+      }
+    } catch (err: unknown) {
+      const code = (err as { code?: string })?.code;
+      const currentHost = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+
+      if (code === 'auth/unauthorized-domain') {
+        throw new Error(
+          `Google Sign-In is blocked on "${currentHost}" because this domain is not yet listed in Firebase Auth Authorized Domains. Add "${currentHost}" in Firebase Console → Authentication → Settings → Authorized domains, or sign in with Email & Password.`
+        );
+      }
+
+      if (
+        (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') &&
+        typeof window !== 'undefined' &&
+        window.self === window.top
+      ) {
+        // Top-level mobile/desktop browser with blocked popups: fall back seamlessly to redirect sign-in
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+
+      if (code === 'auth/popup-blocked') {
+        throw new Error(
+          'Your browser blocked the Google Sign-In popup. Please allow popups for this site or open the app in a standalone browser tab.'
+        );
+      }
+
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        throw new Error('Google sign-in popup was closed before completing.');
+      }
+
+      throw err;
     }
   };
 
@@ -159,19 +250,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } catch {
         // Non-fatal
       }
-      const userRef = doc(db, 'users', cred.user.uid);
-      await setDoc(userRef, {
-        uid: cred.user.uid,
-        email: params.email.trim().slice(0, 254),
-        displayName: params.name.trim().slice(0, 120),
-        role: 'CUSTOMER',
-        phone: (params.phone || '').trim().slice(0, 40),
-        address: '',
-        isActive: true,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+      const synced = await syncUserProfile(cred.user, {
+        displayName: params.name.trim(),
+        phone: params.phone || '',
       });
-      await syncUserProfile(cred.user);
+      if (synced && (synced.displayName !== params.name.trim() || (params.phone && synced.phone !== params.phone.trim()))) {
+        await updateDoc(doc(db, 'users', cred.user.uid), {
+          displayName: params.name.trim().slice(0, 120),
+          phone: (params.phone || '').trim().slice(0, 40),
+          updatedAt: serverTimestamp(),
+        });
+        await syncUserProfile(cred.user);
+      }
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code;
       if (code === 'auth/operation-not-allowed') {

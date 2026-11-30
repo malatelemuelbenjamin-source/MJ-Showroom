@@ -56,6 +56,8 @@ export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -94,12 +96,36 @@ export function AdminLayout() {
               Sign in with your authorized owner, administrator, or staff account to access showroom operations.
             </p>
           </div>
+          {authError && (
+            <div className="p-3.5 bg-red-950/60 border border-red-400/40 text-xs text-red-100 leading-relaxed space-y-1.5">
+              <p>{authError}</p>
+              <a
+                href="https://console.firebase.google.com/project/genial-proton-m01dl/authentication/settings"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block underline text-[#E6C875]"
+              >
+                Open Firebase Authorized Domains Settings →
+              </a>
+            </div>
+          )}
           <button
             type="button"
-            onClick={() => void signInWithGoogle()}
-            className="w-full py-3 bg-[#D4AF37] text-[#111111] text-sm font-semibold hover:bg-[#E6C875] transition-colors"
+            disabled={authBusy}
+            onClick={async () => {
+              setAuthBusy(true);
+              setAuthError(null);
+              try {
+                await signInWithGoogle();
+              } catch (err) {
+                setAuthError(err instanceof Error ? err.message : 'Unable to sign in with Google.');
+              } finally {
+                setAuthBusy(false);
+              }
+            }}
+            className="w-full py-3 bg-[#D4AF37] text-[#111111] text-sm font-semibold hover:bg-[#E6C875] disabled:opacity-50 transition-colors"
           >
-            Sign In with Google
+            {authBusy ? 'Signing In...' : 'Sign In with Google'}
           </button>
           <div className="flex items-center justify-between text-xs text-white/60 pt-2 border-t border-white/10">
             <Link to="/account" className="underline hover:text-white">

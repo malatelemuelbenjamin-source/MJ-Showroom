@@ -43,6 +43,7 @@ export function AccountPage() {
   const [authName, setAuthName] = useState('');
   const [authPhone, setAuthPhone] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   // Portal tabs & live records
   const [activeTab, setActiveTab] = useState<'quotations' | 'bookings' | 'inquiries' | 'projects' | 'notifications' | 'profile'>('quotations');
@@ -116,11 +117,14 @@ export function AccountPage() {
 
   const handleGoogleSignIn = async () => {
     setAuthBusy(true);
+    setAuthError(null);
     try {
       await signInWithGoogle();
       notify('Signed in successfully.', 'success');
     } catch (err) {
-      notify(err instanceof Error ? err.message : 'Sign-in cancelled or failed.', 'error');
+      const msg = err instanceof Error ? err.message : 'Sign-in cancelled or failed.';
+      setAuthError(msg);
+      notify(msg, 'error');
     } finally {
       setAuthBusy(false);
     }
@@ -129,6 +133,7 @@ export function AccountPage() {
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthBusy(true);
+    setAuthError(null);
     try {
       if (authMode === 'login') {
         await signInWithEmail(authEmail, authPassword);
@@ -146,7 +151,9 @@ export function AccountPage() {
         setAuthMode('login');
       }
     } catch (err) {
-      notify(err instanceof Error ? err.message : 'Authentication failed.', 'error');
+      const msg = err instanceof Error ? err.message : 'Authentication failed.';
+      setAuthError(msg);
+      notify(msg, 'error');
     } finally {
       setAuthBusy(false);
     }
@@ -218,13 +225,29 @@ export function AccountPage() {
             </p>
           </div>
 
+          {authError && (
+            <div className="p-3.5 bg-red-50 border border-red-200 text-xs text-red-900 leading-relaxed space-y-1.5">
+              <p>{authError}</p>
+              {authError.includes('Authorized Domains') && (
+                <a
+                  href="https://console.firebase.google.com/project/genial-proton-m01dl/authentication/settings"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block underline font-medium text-[#111111]"
+                >
+                  Open Firebase Authorized Domains Settings →
+                </a>
+              )}
+            </div>
+          )}
+
           <button
             type="button"
             disabled={authBusy}
             onClick={handleGoogleSignIn}
             className="w-full py-3 px-4 bg-[#111111] text-white text-sm font-medium hover:bg-[#252525] disabled:opacity-50 transition-colors"
           >
-            Continue with Google
+            {authBusy ? 'Signing In...' : 'Continue with Google'}
           </button>
 
           <div className="flex items-center gap-3 text-xs text-[#252525]/45">

@@ -327,27 +327,45 @@ export async function seedDemoData(actor: { uid: string; email: string; role: st
       });
     }
 
+    const existingIds = async (colName: string) => {
+      const snap = await getDocs(collection(db, colName));
+      return new Set(snap.docs.map((d) => d.id));
+    };
+
+    const [catIds, prodIds, svcIds, portIds, testIds] = await Promise.all([
+      existingIds('productCategories'),
+      existingIds('products'),
+      existingIds('services'),
+      existingIds('portfolioItems'),
+      existingIds('testimonials'),
+    ]);
+
     for (const cat of DEMO_CATEGORIES) {
+      if (catIds.has(cat.id)) continue;
       const { id, ...rest } = cat;
       batch.set(doc(db, 'productCategories', id), stripUndefined({ ...rest, createdAt: now, updatedAt: now }));
     }
 
     for (const prod of DEMO_PRODUCTS) {
+      if (prodIds.has(prod.id)) continue;
       const { id, ...rest } = prod;
       batch.set(doc(db, 'products', id), stripUndefined({ ...rest, createdAt: now, updatedAt: now }));
     }
 
     for (const svc of DEMO_SERVICES) {
+      if (svcIds.has(svc.id)) continue;
       const { id, ...rest } = svc;
       batch.set(doc(db, 'services', id), stripUndefined({ ...rest, createdAt: now, updatedAt: now }));
     }
 
     for (const port of DEMO_PORTFOLIO) {
+      if (portIds.has(port.id)) continue;
       const { id, ...rest } = port;
       batch.set(doc(db, 'portfolioItems', id), stripUndefined({ ...rest, createdAt: now, updatedAt: now }));
     }
 
     for (const t of DEMO_TESTIMONIALS) {
+      if (testIds.has(t.id)) continue;
       const { id, ...rest } = t;
       batch.set(doc(db, 'testimonials', id), stripUndefined({ ...rest, createdAt: now }));
     }
