@@ -1,13 +1,11 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
-  getRedirectResult,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
-  signInWithRedirect,
   signOut,
   updateProfile,
   type User,
@@ -157,16 +155,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    void getRedirectResult(auth)
-      .then((res) => {
-        if (res?.user) {
-          void syncUserProfile(res.user);
-        }
-      })
-      .catch(() => {
-        // Ignore stale redirect errors on initial load
-      });
-
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       if (firebaseUser) {
@@ -195,19 +183,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         );
       }
 
-      if (
-        (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') &&
-        typeof window !== 'undefined' &&
-        window.self === window.top
-      ) {
-        // Top-level mobile/desktop browser with blocked popups: fall back seamlessly to redirect sign-in
-        await signInWithRedirect(auth, googleProvider);
-        return;
-      }
-
       if (code === 'auth/popup-blocked') {
         throw new Error(
-          'Your browser blocked the Google Sign-In popup. Please allow popups for this site or open the app in a standalone browser tab.'
+          'Your browser blocked the Google Sign-In popup. Please allow popups for this site and tap "Continue with Google" again, or sign in with Email & Password below.'
+        );
+      }
+
+      if (code === 'auth/operation-not-supported-in-this-environment') {
+        throw new Error(
+          'Google Sign-In popups are not supported in this in-app browser. Please open this page in Safari or Chrome, or sign in with Email & Password below.'
         );
       }
 
