@@ -52,12 +52,14 @@ const ADMIN_NAV: NavItem[] = [
 ];
 
 export function AdminLayout() {
-  const { user, profile, authReady, role, isAdmin, isStaff, signInWithGoogle, logout } = useAuth();
+  const { user, profile, authReady, role, isAdmin, isStaff, signInWithGoogle, signInWithEmail, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
   const location = useLocation();
 
   useEffect(() => {
@@ -99,14 +101,16 @@ export function AdminLayout() {
           {authError && (
             <div className="p-3.5 bg-red-950/60 border border-red-400/40 text-xs text-red-100 leading-relaxed space-y-1.5">
               <p>{authError}</p>
-              <a
-                href="https://console.firebase.google.com/project/genial-proton-m01dl/authentication/settings"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block underline text-[#E6C875]"
-              >
-                Open Firebase Authorized Domains Settings →
-              </a>
+              {authError.includes('Authorized Domains') && (
+                <a
+                  href="https://console.firebase.google.com/project/genial-proton-m01dl/authentication/settings"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block underline text-[#E6C875]"
+                >
+                  Open Firebase Authorized Domains Settings →
+                </a>
+              )}
             </div>
           )}
           <button
@@ -127,9 +131,56 @@ export function AdminLayout() {
           >
             {authBusy ? 'Signing In...' : 'Sign In with Google'}
           </button>
+
+          <div className="flex items-center gap-3 text-[11px] text-white/40">
+            <div className="flex-1 h-px bg-white/10" />
+            <span>or sign in with email</span>
+            <div className="flex-1 h-px bg-white/10" />
+          </div>
+
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setAuthBusy(true);
+              setAuthError(null);
+              try {
+                await signInWithEmail(adminEmail, adminPassword);
+              } catch (err) {
+                setAuthError(err instanceof Error ? err.message : 'Unable to sign in.');
+              } finally {
+                setAuthBusy(false);
+              }
+            }}
+            className="space-y-3"
+          >
+            <input
+              type="email"
+              required
+              value={adminEmail}
+              onChange={(e) => setAdminEmail(e.target.value)}
+              placeholder="Staff / Owner Email"
+              className="w-full px-3.5 py-2.5 bg-[#111111] border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37]"
+            />
+            <input
+              type="password"
+              required
+              value={adminPassword}
+              onChange={(e) => setAdminPassword(e.target.value)}
+              placeholder="Password"
+              className="w-full px-3.5 py-2.5 bg-[#111111] border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37]"
+            />
+            <button
+              type="submit"
+              disabled={authBusy}
+              className="w-full py-2.5 border border-white/25 text-white text-xs font-medium hover:bg-white/10 disabled:opacity-50 transition-colors"
+            >
+              {authBusy ? 'Signing In...' : 'Sign In with Email'}
+            </button>
+          </form>
+
           <div className="flex items-center justify-between text-xs text-white/60 pt-2 border-t border-white/10">
             <Link to="/account" className="underline hover:text-white">
-              Email / Password Sign In
+              Register / Reset Password
             </Link>
             <Link to="/" className="hover:text-[#E6C875]">
               ← Back to Showroom

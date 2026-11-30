@@ -219,6 +219,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const formatAuthError = (err: unknown): Error => {
+    const code = (err as { code?: string })?.code;
+    switch (code) {
+      case 'auth/operation-not-allowed':
+        return new Error(
+          'Email/Password sign-in is not enabled in Firebase Console. Use "Continue with Google" or enable Email/Password under Authentication → Sign-in method.'
+        );
+      case 'auth/invalid-credential':
+      case 'auth/wrong-password':
+      case 'auth/user-not-found':
+        return new Error('Invalid email address or password. Please check your credentials and try again.');
+      case 'auth/email-already-in-use':
+        return new Error('An account with this email already exists. Please sign in instead or reset your password.');
+      case 'auth/weak-password':
+        return new Error('Password is too weak. Please use at least 6 characters.');
+      case 'auth/invalid-email':
+        return new Error('Please enter a valid email address.');
+      case 'auth/too-many-requests':
+        return new Error('Too many failed sign-in attempts. Please wait a few minutes or reset your password.');
+      default:
+        return err instanceof Error ? err : new Error('Authentication failed. Please try again.');
+    }
+  };
+
   const signInWithEmail = async (email: string, password: string) => {
     try {
       const result = await signInWithEmailAndPassword(auth, email.trim(), password);
@@ -226,13 +250,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         await syncUserProfile(result.user);
       }
     } catch (err: unknown) {
-      const code = (err as { code?: string })?.code;
-      if (code === 'auth/operation-not-allowed') {
-        throw new Error(
-          'Email/Password sign-in is not yet enabled in Firebase Console. Use "Continue with Google" right now, or enable Email/Password under Firebase Console → Authentication → Sign-in method.'
-        );
-      }
-      throw err;
+      throw formatAuthError(err);
     }
   };
 
@@ -263,13 +281,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         await syncUserProfile(cred.user);
       }
     } catch (err: unknown) {
-      const code = (err as { code?: string })?.code;
-      if (code === 'auth/operation-not-allowed') {
-        throw new Error(
-          'Email/Password registration is not yet enabled in Firebase Console. Use "Continue with Google" for instant access, or enable Email/Password in Firebase Console → Authentication → Sign-in method.'
-        );
-      }
-      throw err;
+      throw formatAuthError(err);
     }
   };
 
