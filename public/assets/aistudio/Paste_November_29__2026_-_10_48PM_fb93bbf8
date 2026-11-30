@@ -1,0 +1,1163 @@
+# ULTIMATE MASTER PROMPT: MJ GOLDEN HOME'S DIGITAL SHOWROOM & BUSINESS MANAGEMENT SYSTEM
+
+## PROJECT IDENTITY
+
+Build a complete, modern, premium-quality, full-stack business platform named:
+
+**MJ GOLDEN HOME'S DIGITAL SHOWROOM**
+
+Business Name: MJ Golden Home's Furnitures & Interior Services
+
+Business Category: Furniture, Home Improvement, Furniture Services & Interior Design
+
+Business Contact Number: 0953 103 5056
+
+Business Tagline: "Transforming Houses Into Beautiful Homes."
+
+Primary Objective:
+Create a professional digital showroom and business management platform that helps MJ Golden Home's showcase furniture products, promote interior design services, receive customer inquiries, manage quotation requests, schedule consultations, organize projects, and manage business operations through one centralized dashboard.
+
+IMPORTANT:
+This must be a WORKING SYSTEM, not just a static website, UI mockup, or landing page.
+
+Every major button, form, navigation item, dashboard action, CRUD operation, and customer workflow must function.
+
+Do not create fake functionality or buttons that do nothing.
+
+---
+
+# PART 1: DESIGN SYSTEM & BRAND IDENTITY
+
+Create a premium, elegant, luxurious, modern furniture and interior design aesthetic.
+
+Brand colors:
+- Primary: Black (#111111)
+- Secondary: Gold (#D4AF37)
+- Accent: Champagne Gold (#E6C875)
+- Background: White (#FFFFFF)
+- Secondary Background: Warm Ivory (#F8F6F0)
+- Text: Dark Charcoal (#252525)
+
+Design inspiration:
+- Luxury furniture showroom websites.
+- Premium interior design portfolios.
+- Modern home furnishing e-commerce platforms.
+- Professional architectural design websites.
+
+Visual requirements:
+1. Premium typography.
+2. Elegant spacing and layouts.
+3. Beautiful product photography.
+4. Smooth animations and transitions.
+5. Professional navigation.
+6. Modern cards and image galleries.
+7. Responsive mobile-first interface.
+8. Premium hero sections.
+9. Consistent buttons and icons.
+10. Professional loading, empty, and error states.
+
+Avoid:
+- Cheap-looking templates.
+- Excessive gradients.
+- Cluttered layouts.
+- Generic dashboard designs.
+- Unnecessary animations.
+- Fake product images or misleading business claims.
+
+Use optimized image loading and graceful placeholders.
+
+---
+
+# PART 2: PUBLIC WEBSITE / CUSTOMER DIGITAL SHOWROOM
+
+Create a complete public-facing website.
+
+## 2.1 Homepage
+
+Include:
+
+1. Premium hero banner.
+2. MJ Golden Home's logo and branding.
+3. Headline: "Create Your Dream Home With MJ Golden Home's."
+4. Short business introduction.
+5. Shop Furniture button.
+6. Explore Interior Services button.
+7. Request a Quotation button.
+8. Featured furniture products.
+9. Featured interior design projects.
+10. Popular furniture categories.
+11. Why Choose Us section.
+12. Customer testimonials.
+13. Latest projects.
+14. Contact and inquiry section.
+15. Professional footer.
+
+All CTA buttons must navigate to their correct destinations.
+
+## 2.2 Furniture Catalog
+
+Create a complete searchable furniture catalog.
+
+Categories:
+
+- Living Room Furniture
+- Bedroom Furniture
+- Dining Room Furniture
+- Kitchen Furniture
+- Office Furniture
+- Cabinets and Storage
+- Tables and Chairs
+- Sofas and Seating
+- Custom Furniture
+- Home Decorations
+- Other Furniture
+
+Each product must have:
+
+- Product name.
+- Product description.
+- Product images.
+- Category.
+- Product price.
+- Optional discounted price.
+- Product SKU.
+- Available stock or availability status.
+- Product dimensions.
+- Material.
+- Color options.
+- Customization options.
+- Featured status.
+- Publication status.
+
+Features:
+
+1. Search products.
+2. Filter by category.
+3. Sort by price.
+4. View product details.
+5. View multiple product images.
+6. Related products.
+7. Request product quotation.
+8. Ask about product availability.
+9. Share product.
+10. Contact business through Messenger or phone.
+
+IMPORTANT:
+Products and prices must come from the database, not hardcoded frontend arrays.
+
+Allow products without publicly displayed prices. Display "Request a Quote" instead.
+
+## 2.3 Interior Design Services
+
+Create a dedicated service page.
+
+Service categories:
+
+- Interior Design Consultation
+- Living Room Interior Design
+- Bedroom Interior Design
+- Kitchen Interior Design
+- Office Interior Design
+- Home Renovation
+- Custom Furniture Design
+- Space Planning
+- Furniture Installation
+- Other Interior Services
+
+Every service must have:
+
+- Service name.
+- Description.
+- Cover image.
+- Service inclusions.
+- Starting price (optional).
+- Availability.
+- Inquiry button.
+- Consultation booking button.
+
+Allow the administrator to add, edit, publish, and archive services.
+
+## 2.4 Interior Design Portfolio
+
+Create a professional project showcase.
+
+Features:
+
+- Before-and-after images.
+- Completed projects.
+- Ongoing projects.
+- Project descriptions.
+- Project categories.
+- Location (only when authorized for publication).
+- Project completion date.
+- Image gallery.
+- Project details page.
+
+Project statuses:
+
+- Planning
+- Ongoing
+- Completed
+- On Hold
+
+Only authorized administrators can publish portfolio projects.
+
+## 2.5 About Us
+
+Include:
+
+- Business introduction.
+- Mission and vision.
+- Business values.
+- Services overview.
+- Professional image gallery.
+- Contact information.
+
+Do not invent company history, certifications, awards, or achievements. Make these editable by the administrator.
+
+## 2.6 Contact Us
+
+Include:
+
+- Business phone: 0953 103 5056.
+- Contact inquiry form.
+- Messenger contact button (configurable URL).
+- Business email (admin configurable).
+- Business address (admin configurable).
+- Business operating hours.
+- Social media links.
+- Map location (only after actual business location is provided).
+
+Validate all customer submissions.
+
+---
+
+# PART 3: CUSTOMER ACCOUNT SYSTEM
+
+Implement customer registration and login using Firebase Authentication.
+
+Features:
+
+1. Customer registration.
+2. Login.
+3. Logout.
+4. Forgot password.
+5. Email verification.
+6. Customer profile.
+7. Edit profile.
+8. Contact information.
+9. Inquiry history.
+10. Quotation history.
+11. Consultation booking history.
+12. Project updates when applicable.
+13. Notification center.
+
+Allow customers to browse the showroom without creating an account.
+
+Allow administrators to configure whether submitting a particular request requires login.
+
+---
+
+# PART 4: WORKING QUOTATION MANAGEMENT SYSTEM
+
+This is one of the most important modules.
+
+Create a functional Request a Quotation system.
+
+Customer quotation form:
+
+- Customer name.
+- Contact number.
+- Email address.
+- Product or service.
+- Quantity.
+- Preferred material.
+- Preferred dimensions.
+- Design preferences.
+- Budget range.
+- Project description.
+- Upload reference images.
+- Preferred contact method.
+
+Workflow:
+
+1. Customer submits a quotation request.
+2. Validate the submitted information.
+3. Save the request to Firestore.
+4. Generate a unique quotation request reference number.
+5. Notify the admin dashboard.
+6. Admin reviews the request.
+7. Admin creates a quotation.
+8. Admin adds products, services, quantities, prices, labor, and additional costs.
+9. System calculates subtotal, discounts, and total.
+10. Admin sends quotation to customer.
+11. Customer views the quotation.
+12. Customer accepts or declines the quotation.
+13. Admin receives the decision.
+14. Accepted quotation can be converted into a project or order.
+
+Quotation statuses:
+
+- Pending
+- Under Review
+- Preparing
+- Sent
+- Accepted
+- Declined
+- Expired
+- Converted to Project
+
+Quotation must include:
+
+- Unique quotation number.
+- Customer details.
+- Itemized breakdown.
+- Quantity.
+- Unit price.
+- Labor cost.
+- Additional charges.
+- Discount.
+- Total amount.
+- Validity date.
+- Terms and conditions.
+- Business branding.
+
+Allow printing and PDF export.
+
+IMPORTANT:
+Customer acceptance is not automatically a payment confirmation.
+
+---
+
+# PART 5: CONSULTATION & APPOINTMENT BOOKING
+
+Build a functional consultation booking system.
+
+Customer can:
+
+1. Select service.
+2. Select preferred date.
+3. Select preferred time.
+4. Enter contact details.
+5. Describe their requirements.
+6. Upload reference photos.
+7. Submit appointment request.
+8. Receive booking reference number.
+9. View booking status.
+
+Admin can:
+
+- View all bookings.
+- Approve bookings.
+- Reject bookings.
+- Reschedule appointments.
+- Cancel appointments.
+- Add internal notes.
+- Set available consultation dates.
+- Configure business hours.
+- Prevent conflicting confirmed bookings.
+
+Booking statuses:
+
+- Pending
+- Confirmed
+- Rescheduled
+- Completed
+- Cancelled
+- Rejected
+
+Implement proper date and time validation.
+
+Prevent double-booking of confirmed appointments.
+
+---
+
+# PART 6: CUSTOMER INQUIRY & LEAD MANAGEMENT
+
+Create a centralized customer inquiry management system.
+
+Capture inquiries from:
+
+- Product inquiries.
+- Service inquiries.
+- Quotation requests.
+- Consultation requests.
+- General contact forms.
+
+Admin dashboard should show:
+
+- Customer name.
+- Contact number.
+- Email.
+- Inquiry type.
+- Product or service.
+- Inquiry date.
+- Inquiry message.
+- Assigned staff.
+- Inquiry status.
+- Follow-up date.
+- Internal notes.
+
+Lead statuses:
+
+- New Lead
+- Contacted
+- Interested
+- Quotation Sent
+- Negotiating
+- Converted
+- Not Interested
+- Closed
+
+Features:
+
+1. Search customers.
+2. Filter leads.
+3. Update lead status.
+4. Assign staff.
+5. Add follow-up reminders.
+6. View customer interaction history.
+7. Add internal notes.
+8. Export lead records to CSV.
+
+Provide direct call and messaging actions using the customer's saved contact details.
+
+Never expose private customer information to unauthorized users.
+
+---
+
+# PART 7: ADMIN DASHBOARD
+
+Create a completely separate and protected admin dashboard.
+
+Admin URL: /admin
+
+Only authenticated and authorized administrators can access this section.
+
+Dashboard overview cards:
+
+1. Total Products.
+2. Active Products.
+3. Total Services.
+4. Total Customers.
+5. New Inquiries.
+6. Pending Quotations.
+7. Accepted Quotations.
+8. Pending Bookings.
+9. Ongoing Projects.
+10. Completed Projects.
+
+Dashboard charts:
+
+- Monthly inquiries.
+- Monthly quotation requests.
+- Monthly confirmed bookings.
+- Lead conversion.
+- Most viewed products.
+- Most requested services.
+
+Use actual database records.
+
+Do not use random chart values.
+
+## 7.1 Product Management
+
+Working CRUD:
+
+- Create product.
+- View products.
+- Edit product.
+- Delete or archive product.
+- Upload product images.
+- Change product category.
+- Update prices.
+- Manage availability.
+- Publish or unpublish.
+
+Include validation and confirmation dialogs.
+
+## 7.2 Category Management
+
+- Create categories.
+- Edit categories.
+- Delete unused categories.
+- Set category descriptions.
+- Upload category images.
+- Change category display order.
+
+## 7.3 Service Management
+
+- Add services.
+- Edit services.
+- Upload service images.
+- Set service descriptions.
+- Configure starting prices.
+- Publish or unpublish services.
+
+## 7.4 Portfolio Management
+
+- Create projects.
+- Upload project images.
+- Add before-and-after images.
+- Update project status.
+- Edit descriptions.
+- Publish or archive projects.
+
+## 7.5 Quotation Management
+
+- View quotation requests.
+- Review customer information.
+- Create quotations.
+- Edit quotations before sending.
+- Generate printable quotations.
+- Send quotation notifications.
+- View customer decisions.
+- Convert accepted quotations into projects.
+
+## 7.6 Booking Management
+
+- View appointment requests.
+- Approve and reject.
+- Reschedule.
+- Manage availability.
+- View booking calendar.
+- Add internal notes.
+
+## 7.7 Customer Management
+
+- View customer records.
+- Search customers.
+- View customer history.
+- View customer inquiries.
+- View quotations.
+- View bookings.
+- Export permitted records.
+
+## 7.8 Staff Management
+
+Allow the owner to create staff accounts.
+
+Roles:
+
+OWNER:
+- Full system access.
+- Manage administrators.
+- Manage staff.
+- Configure system settings.
+- Access reports.
+
+ADMIN:
+- Manage products.
+- Manage services.
+- Manage projects.
+- Manage inquiries.
+- Manage quotations.
+- Manage bookings.
+
+STAFF:
+- View assigned inquiries.
+- Update assigned leads.
+- Manage permitted bookings.
+- Add internal notes.
+
+CUSTOMER:
+- Access personal profile.
+- View own inquiries.
+- View own quotations.
+- Manage own bookings.
+
+Implement role-based access control on the backend and database rules, not just by hiding frontend navigation.
+
+Only the owner can create or promote administrators.
+
+---
+
+# PART 8: BUSINESS OPERATIONS MODULES
+
+## 8.1 Simple Inventory Management
+
+Implement optional inventory tracking.
+
+Features:
+
+- Product stock.
+- SKU.
+- Stock availability.
+- Low-stock alerts.
+- Stock adjustments.
+- Stock movement history.
+- Inventory search.
+
+Support products that are custom-made or made-to-order without requiring stock quantities.
+
+## 8.2 Project Management
+
+Allow the admin to convert accepted quotations into projects.
+
+Project fields:
+
+- Project reference number.
+- Customer.
+- Project name.
+- Project description.
+- Related quotation.
+- Project budget.
+- Start date.
+- Target completion date.
+- Assigned staff.
+- Project status.
+- Progress percentage.
+- Internal notes.
+
+Project statuses:
+
+- Awaiting Start
+- Planning
+- In Progress
+- On Hold
+- Completed
+- Cancelled
+
+Provide a progress tracker and project timeline.
+
+## 8.3 Simple Sales & Financial Records
+
+Create an optional financial tracking module.
+
+Track:
+
+- Accepted quotations.
+- Confirmed sales.
+- Recorded payments.
+- Outstanding balances.
+- Customer payments.
+- Project expenses.
+- Product sales.
+
+Important financial rules:
+
+- A quotation is not automatically a sale.
+- An accepted quotation is not automatically a payment.
+- Only authorized users can record payments.
+- Store payment records separately.
+- Do not claim to process online payments unless a real payment gateway is configured.
+
+Provide monthly sales and expense summaries based only on actual recorded transactions.
+
+---
+
+# PART 9: NOTIFICATION SYSTEM
+
+Implement an in-app notification system.
+
+Notify administrators about:
+
+- New customer inquiries.
+- New quotation requests.
+- New consultation bookings.
+- Accepted quotations.
+- Declined quotations.
+- Upcoming appointments.
+- Low inventory.
+
+Notify customers about:
+
+- Inquiry received.
+- Quotation ready.
+- Quotation status changes.
+- Booking confirmation.
+- Appointment rescheduling.
+- Project updates when enabled.
+
+Notifications must be stored in Firestore.
+
+Add unread notification counters.
+
+Prepare optional email notification integration using a secure backend service.
+
+Do not pretend an email or SMS was sent if the integration is not configured.
+
+---
+
+# PART 10: AI BUSINESS ASSISTANT
+
+Integrate an optional AI-powered customer assistant using Google's Gemini API.
+
+Assistant name:
+
+MJ Golden Home's AI Assistant
+
+Its purpose is to help customers:
+
+1. Discover furniture products.
+2. Find furniture categories.
+3. Learn about interior services.
+4. Ask product-related questions.
+5. Understand quotation procedures.
+6. Prepare quotation requests.
+7. Learn how to book consultations.
+8. Find business contact information.
+9. Receive basic design inspiration.
+
+AI rules:
+
+- Use actual published product and service information from the database.
+- Never invent product prices or stock availability.
+- Never promise an appointment without checking actual availability.
+- Never invent business policies.
+- Do not expose customer records.
+- Do not reveal admin-only information.
+- Escalate complex questions to a human representative.
+- Provide a clear option to contact the business.
+
+The Gemini API key must never be exposed in frontend code.
+
+Use secure server-side API integration.
+
+If Gemini configuration is unavailable, the rest of the platform must continue working normally.
+
+---
+
+# PART 11: SEARCH ENGINE & MARKETING FEATURES
+
+Implement:
+
+1. SEO-friendly URLs.
+2. Editable page titles.
+3. Meta descriptions.
+4. Open Graph images.
+5. Product sharing links.
+6. Service sharing links.
+7. Social media integration.
+8. Sitemap.
+9. Robots.txt.
+10. Search-friendly product pages.
+11. Structured data where appropriate.
+12. Facebook sharing support.
+
+Add editable promotional banners.
+
+Allow admins to feature selected products and services on the homepage.
+
+---
+
+# PART 12: DATABASE ARCHITECTURE
+
+Use Firebase Cloud Firestore as the primary database.
+
+Create a structured database with these collections:
+
+- users
+- userProfiles
+- products
+- productCategories
+- services
+- projects
+- portfolioItems
+- quotations
+- quotationItems
+- bookings
+- inquiries
+- leads
+- customers
+- inventory
+- inventoryMovements
+- payments
+- expenses
+- notifications
+- businessSettings
+- staffAssignments
+- activityLogs
+- chatbotConversations
+- chatbotMessages
+
+Define:
+
+- Document structures.
+- Field types.
+- Required fields.
+- Optional fields.
+- Relationships using document references or IDs.
+- Created timestamps.
+- Updated timestamps.
+- Status fields.
+- Ownership fields.
+- Appropriate indexes.
+
+Use server timestamps.
+
+Use consistent document IDs and reference number generation.
+
+Do not duplicate sensitive customer information unnecessarily.
+
+Implement Firestore indexes required by actual application queries.
+
+---
+
+# PART 13: FIREBASE STORAGE
+
+Use Firebase Storage for:
+
+- Product images.
+- Service images.
+- Portfolio images.
+- Before-and-after photos.
+- Customer reference uploads.
+- Business branding assets.
+
+Requirements:
+
+1. File type validation.
+2. File size limits.
+3. Secure upload permissions.
+4. Protected customer uploads.
+5. Image optimization where possible.
+6. Safe file naming.
+7. Upload progress.
+8. Error handling.
+9. Ability to replace images.
+10. Ability to remove unused images.
+
+Do not make private customer attachments publicly accessible.
+
+---
+
+# PART 14: SECURITY & DATA PROTECTION
+
+Implement:
+
+1. Firebase Authentication.
+2. Role-based access control.
+3. Firestore Security Rules.
+4. Firebase Storage Security Rules.
+5. Protected admin routes.
+6. Backend authorization checks.
+7. Form validation.
+8. Input sanitization.
+9. Secure API key management.
+10. Rate limiting for sensitive public endpoints.
+11. Activity logs.
+12. Secure error handling.
+13. Protection against unauthorized data access.
+
+Never store plaintext passwords.
+
+Never hardcode private API keys.
+
+Never trust a user-provided role from the frontend.
+
+Never allow customers to modify other customers' records.
+
+Never allow staff to access unauthorized financial or administrative records.
+
+Generate secure, deployable Firebase rules.
+
+---
+
+# PART 15: USER EXPERIENCE
+
+Create a smooth user experience across:
+
+- Android phones.
+- iPhones.
+- Tablets.
+- Laptops.
+- Desktop computers.
+
+Mobile requirements:
+
+- Responsive navigation.
+- Mobile-friendly product cards.
+- Easy-to-use quotation forms.
+- Large tap targets.
+- Optimized images.
+- Fast page loading.
+- Responsive admin dashboard.
+- Mobile-friendly tables.
+- Clear validation messages.
+
+Include:
+
+- Loading skeletons.
+- Empty states.
+- Error messages.
+- Success notifications.
+- Confirmation dialogs.
+- Pagination.
+- Search and filters.
+
+Do not reload the entire application unnecessarily after CRUD operations.
+
+---
+
+# PART 16: SAMPLE DATA & DEMONSTRATION MODE
+
+Create professional demonstration data to make the showroom look complete.
+
+Use sample products such as:
+
+- Modern Living Room Sofa.
+- Luxury Bedroom Set.
+- Modern Dining Table.
+- Custom Kitchen Cabinet.
+- TV Console.
+- Office Furniture Set.
+- Modern Wardrobe.
+- Custom Interior Design Package.
+
+Use clearly identified DEMO data.
+
+Do not represent sample products, prices, completed projects, customer testimonials, or business achievements as actual MJ Golden Home's records.
+
+Allow the admin to edit or delete all sample records.
+
+Create a first-time setup wizard:
+
+1. Configure business information.
+2. Upload business logo.
+3. Add contact details.
+4. Configure social media links.
+5. Add product categories.
+6. Add initial products.
+7. Configure business hours.
+8. Create owner account.
+9. Complete system setup.
+
+Do not create a publicly accessible default administrator account or hardcoded password.
+
+---
+
+# PART 17: ADMIN SETTINGS
+
+Create an editable settings page.
+
+Settings include:
+
+- Business name.
+- Business logo.
+- Business tagline.
+- Contact number.
+- Business email.
+- Business address.
+- Operating hours.
+- Facebook page URL.
+- Messenger URL.
+- Social media URLs.
+- Currency (PHP).
+- Timezone (Asia/Manila).
+- Quotation validity period.
+- Booking availability.
+- Notification preferences.
+- Website maintenance mode.
+- Homepage promotional banners.
+
+All settings must be saved in Firestore.
+
+---
+
+# PART 18: TECHNICAL IMPLEMENTATION
+
+Use this preferred technology stack:
+
+FRONTEND:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Lucide icons.
+
+BACKEND:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions or secure server-side endpoints when needed.
+
+AI:
+- Google Gemini API.
+- Secure server-side AI integration.
+
+FORMS:
+- React Hook Form.
+- Zod validation.
+
+CHARTS:
+- Recharts.
+
+PDF:
+- A reliable PDF generation library.
+
+ARCHITECTURE:
+
+Use a clean modular architecture.
+
+Separate:
+
+- Components.
+- Pages.
+- Layouts.
+- Services.
+- Hooks.
+- Types.
+- Schemas.
+- Firebase configuration.
+- Authentication.
+- Admin modules.
+- Customer modules.
+- Utilities.
+
+Use reusable components and maintainable code.
+
+Avoid one giant component.
+
+Do not use localStorage as the primary database.
+
+Use Firestore as the persistent data source.
+
+If temporary offline drafts are needed, clearly separate them from confirmed database records.
+
+---
+
+# PART 19: FUNCTIONAL TESTING
+
+Before considering the system complete, test all important workflows.
+
+CUSTOMER TESTS:
+
+1. Browse products.
+2. Search products.
+3. Open product details.
+4. Submit product inquiry.
+5. Submit quotation request.
+6. Upload reference images.
+7. Register an account.
+8. Login and logout.
+9. Book consultation.
+10. View quotation.
+11. Accept or decline quotation.
+12. View personal booking history.
+
+ADMIN TESTS:
+
+1. Admin login.
+2. Dashboard data loading.
+3. Create product.
+4. Edit product.
+5. Delete or archive product.
+6. Upload product image.
+7. Create service.
+8. Manage portfolio.
+9. Review inquiries.
+10. Create quotation.
+11. Update quotation status.
+12. Manage appointments.
+13. Manage customers.
+14. Create staff accounts.
+15. Update business settings.
+16. Export records.
+17. Review activity logs.
+
+SECURITY TESTS:
+
+1. Customer cannot access admin dashboard.
+2. Customer cannot view another customer's private records.
+3. Staff cannot access owner-only functions.
+4. Unauthorized users cannot modify products.
+5. Public users cannot access private attachments.
+6. Invalid submissions are rejected.
+7. API secrets are not exposed.
+
+Fix errors before declaring a feature complete.
+
+---
+
+# PART 20: DEVELOPMENT EXECUTION RULES
+
+IMPORTANT INSTRUCTIONS FOR GOOGLE AI STUDIO:
+
+1. First inspect the existing project structure.
+2. If an existing project is provided, preserve its current functionality.
+3. Do not delete or replace existing working components without necessity.
+4. Do not overwrite existing configurations blindly.
+5. Implement the system incrementally.
+6. Build the frontend and backend together.
+7. Connect every form to its actual database operation.
+8. Connect every dashboard card to real database queries.
+9. Ensure all navigation routes work.
+10. Ensure all CRUD operations work.
+11. Implement authentication before exposing administrative functions.
+12. Create and apply Firebase Security Rules.
+13. Use environment variables and secret management.
+14. Never claim a feature works if it is only a visual placeholder.
+15. Never use fake successful database responses.
+16. Provide meaningful error handling.
+17. Preserve data during updates.
+18. Do not remove working functionality when adding new features.
+
+If Firebase credentials, project configuration, or API keys are missing:
+
+- Build the integration code.
+- Identify the exact configuration required.
+- Provide clear setup instructions.
+- Do not invent credentials.
+- Do not silently replace Firebase with mock storage.
+- Clearly distinguish implemented code from configured and deployed services.
+
+When a feature depends on external setup, provide a clear setup checklist.
+
+---
+
+# PART 21: FINAL ACCEPTANCE CRITERIA
+
+The project is considered complete only when:
+
+- The public digital showroom works.
+- The furniture catalog works.
+- The interior services pages work.
+- The portfolio works.
+- Customer registration and login work.
+- Customer inquiries are saved.
+- Quotation requests work.
+- Admin can create and manage quotations.
+- Consultation booking works.
+- Appointment conflicts are prevented.
+- Product CRUD works.
+- Service CRUD works.
+- Project management works.
+- Customer records work.
+- Staff roles and permissions work.
+- Notifications work within the configured system.
+- Firebase database integration works.
+- Firebase Storage integration works.
+- Firestore Security Rules are implemented.
+- Mobile responsiveness is verified.
+- Critical workflows are tested.
+- Deployment instructions are provided.
+
+---
+
+# FINAL COMMAND
+
+Now build the complete MJ GOLDEN HOME'S DIGITAL SHOWROOM & BUSINESS MANAGEMENT SYSTEM.
+
+Start by analyzing the project and creating a clear implementation plan.
+
+Then implement the actual application, including the customer website, database, authentication, admin dashboard, backend services, security rules, and all functional modules.
+
+Prioritize a beautiful premium showroom experience while ensuring that the underlying business management system actually works.
+
+Do not stop at designing the homepage.
+
+Do not stop at generating a dashboard mockup.
+
+Do not provide only a plan or tutorial.
+
+BUILD THE WORKING APPLICATION.
+
+The final result should look and operate like a professional custom-built digital showroom and business management platform that MJ Golden Home's can actually use to manage its online business operations.
+
+PROJECT NAME: MJ GOLDEN HOME'S DIGITAL SHOWROOM
+
+TAGLINE: Transforming Houses Into Beautiful Homes.
+
+END OF MASTER PROMPT.

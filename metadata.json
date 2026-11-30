@@ -1,0 +1,6 @@
+{
+  "name": "MJ Golden Home's Digital Showroom",
+  "description": "Full-stack luxury furniture digital showroom, interior design portfolio, quotation workflow, consultation booking, and centralized business management platform for MJ Golden Home's Furnitures & Interior Services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

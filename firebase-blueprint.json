@@ -1,0 +1,460 @@
+{
+  "entities": {
+    "UserRecord": {
+      "title": "UserRecord",
+      "description": "Authenticated user account, RBAC role, and private contact profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "STAFF", "CUSTOMER"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "ProductCategory": {
+      "title": "ProductCategory",
+      "description": "Furniture showroom category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "displayOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Furniture item in the digital showroom catalog.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "price": { "type": "number" },
+        "discountedPrice": { "type": "number" },
+        "hidePrice": { "type": "boolean" },
+        "stockQuantity": { "type": "number" },
+        "isMadeToOrder": { "type": "boolean" },
+        "lowStockThreshold": { "type": "number" },
+        "availabilityStatus": { "type": "string", "enum": ["In Stock", "Low Stock", "Made to Order", "Out of Stock"] },
+        "dimensions": { "type": "string", "maxLength": 200 },
+        "material": { "type": "string", "maxLength": 200 },
+        "colorOptions": { "type": "array" },
+        "customizationOptions": { "type": "string", "maxLength": 600 },
+        "images": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "publicationStatus": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "viewCount": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "sku", "categoryId", "categoryName", "description", "hidePrice", "isMadeToOrder", "availabilityStatus", "featured", "publicationStatus", "createdAt", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Interior design or furniture service offering.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "inclusions": { "type": "array" },
+        "startingPrice": { "type": "number" },
+        "availabilityStatus": { "type": "string", "enum": ["Available", "By Appointment", "Unavailable"] },
+        "featured": { "type": "boolean" },
+        "publicationStatus": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "requestCount": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "category", "description", "availabilityStatus", "featured", "publicationStatus", "createdAt", "updatedAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Interior design showcase project with optional before-and-after imagery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["Planning", "Ongoing", "Completed", "On Hold"] },
+        "location": { "type": "string", "maxLength": 200 },
+        "showLocation": { "type": "boolean" },
+        "completionDate": { "type": "string", "maxLength": 40 },
+        "beforeImage": { "type": "string", "maxLength": 1000 },
+        "afterImage": { "type": "string", "maxLength": 1000 },
+        "galleryImages": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "publicationStatus": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "status", "showLocation", "featured", "publicationStatus", "createdAt", "updatedAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Customer quotation request and formal admin quotation document.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 254 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "preferredContact": { "type": "string", "enum": ["Phone", "Email", "Messenger", "SMS"] },
+        "itemType": { "type": "string", "enum": ["Product", "Service", "Custom"] },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "quantity": { "type": "number" },
+        "preferredMaterial": { "type": "string", "maxLength": 200 },
+        "preferredDimensions": { "type": "string", "maxLength": 200 },
+        "designPreferences": { "type": "string", "maxLength": 1000 },
+        "budgetRange": { "type": "string", "maxLength": 120 },
+        "projectDescription": { "type": "string", "maxLength": 3000 },
+        "referenceImageUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["Pending", "Under Review", "Preparing", "Sent", "Accepted", "Declined", "Expired", "Converted to Project"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "additionalCharges": { "type": "number" },
+        "discount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "validityDate": { "type": "string", "maxLength": 40 },
+        "termsAndConditions": { "type": "string", "maxLength": 3000 },
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "customerDecisionNote": { "type": "string", "maxLength": 1000 },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "convertedProjectId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "customerName", "customerEmail", "customerPhone", "preferredContact", "itemType", "quantity", "projectDescription", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Interior consultation appointment booking.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 254 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "preferredDate": { "type": "string", "maxLength": 20 },
+        "preferredTime": { "type": "string", "maxLength": 20 },
+        "requirements": { "type": "string", "maxLength": 2500 },
+        "referenceImageUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Rescheduled", "Completed", "Cancelled", "Rejected"] },
+        "rescheduledDate": { "type": "string", "maxLength": 20 },
+        "rescheduledTime": { "type": "string", "maxLength": 20 },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "customerName", "customerEmail", "customerPhone", "serviceName", "preferredDate", "preferredTime", "status", "createdAt", "updatedAt"]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Public non-PII lock document preventing double-booking of confirmed consultation slots.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 20 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Confirmed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "time", "bookingId", "status", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer inquiry and CRM lead record.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 254 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "inquiryType": { "type": "string", "enum": ["Product", "Service", "Quotation", "Consultation", "General"] },
+        "relatedItemId": { "type": "string", "maxLength": 128 },
+        "relatedItemName": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 3000 },
+        "leadStatus": { "type": "string", "enum": ["New Lead", "Contacted", "Interested", "Quotation Sent", "Negotiating", "Converted", "Not Interested", "Closed"] },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "followUpDate": { "type": "string", "maxLength": 30 },
+        "internalNotes": { "type": "string", "maxLength": 3000 },
+        "interactionHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "customerName", "customerEmail", "customerPhone", "inquiryType", "message", "leadStatus", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Active or completed interior design / bespoke furniture execution project.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 254 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "projectName": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "quotationId": { "type": "string", "maxLength": 128 },
+        "quotationRef": { "type": "string", "maxLength": 64 },
+        "budget": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 30 },
+        "targetCompletionDate": { "type": "string", "maxLength": 30 },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Awaiting Start", "Planning", "In Progress", "On Hold", "Completed", "Cancelled"] },
+        "progressPercentage": { "type": "number" },
+        "milestones": { "type": "array" },
+        "internalNotes": { "type": "string", "maxLength": 3000 },
+        "shareUpdatesWithCustomer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "customerName", "projectName", "budget", "status", "progressPercentage", "shareUpdatesWithCustomer", "createdAt", "updatedAt"]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Stock adjustment audit entry.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["restock", "sale", "adjustment"] },
+        "quantityChange": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 400 },
+        "performedByUid": { "type": "string", "maxLength": 128 },
+        "performedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "sku", "type", "quantityChange", "previousStock", "newStock", "reason", "performedByUid", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Owner/Admin recorded customer payment (strictly separated from quotation acceptance).",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "maxLength": 64 },
+        "quotationId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "Bank Transfer", "GCash", "Check", "Other"] },
+        "paymentDate": { "type": "string", "maxLength": 30 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "recordedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "customerName", "amount", "paymentMethod", "paymentDate", "recordedByUid", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Project or operational expense entry.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "projectName": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "amount": { "type": "number" },
+        "expenseDate": { "type": "string", "maxLength": 30 },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "recordedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "description", "amount", "expenseDate", "recordedByUid", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for admin or customer.",
+      "type": "object",
+      "properties": {
+        "recipientRole": { "type": "string", "enum": ["ADMIN", "CUSTOMER"] },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["inquiry", "quotation", "booking", "project", "inventory", "system"] },
+        "link": { "type": "string", "maxLength": 300 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientRole", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Showroom configuration, contact info, hours, SEO, and banners.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 160 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 254 },
+        "address": { "type": "string", "maxLength": 400 },
+        "operatingHours": { "type": "string", "maxLength": 200 },
+        "facebookUrl": { "type": "string", "maxLength": 500 },
+        "messengerUrl": { "type": "string", "maxLength": 500 },
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "timezone": { "type": "string", "maxLength": 60 },
+        "quotationValidityDays": { "type": "number" },
+        "requireLoginForRequests": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "promoBannerEnabled": { "type": "boolean" },
+        "promoBannerText": { "type": "string", "maxLength": 240 },
+        "promoBannerLink": { "type": "string", "maxLength": 200 },
+        "aboutIntro": { "type": "string", "maxLength": 3000 },
+        "aboutMission": { "type": "string", "maxLength": 1500 },
+        "aboutVision": { "type": "string", "maxLength": 1500 },
+        "aboutValues": { "type": "array" },
+        "availableTimeSlots": { "type": "array" },
+        "blockedDates": { "type": "array" },
+        "setupCompleted": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "tagline", "phone", "currency", "timezone", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Administrative and staff action audit record.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "actorRole": { "type": "string", "maxLength": 30 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "targetType", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Customer testimonial displayed on showroom (demo items clearly flagged).",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 120 },
+        "projectTitle": { "type": "string", "maxLength": 160 },
+        "quote": { "type": "string", "maxLength": 1000 },
+        "isDemo": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorName", "quote", "isDemo", "published", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserRecord" },
+      "description": "User accounts with RBAC roles and private contact details."
+    },
+    "/productCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ProductCategory" },
+      "description": "Furniture showroom categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Furniture catalog items."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Interior design services."
+    },
+    "/portfolioItems/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Interior design portfolio projects."
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Customer quotation requests and formal quotations."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Consultation appointment bookings."
+    },
+    "/bookedSlots/{slotKey}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "Public non-PII confirmed slot locks preventing double booking."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer inquiries and CRM lead records."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Active and completed client projects."
+    },
+    "/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Stock adjustment history."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Owner/Admin recorded customer payments."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Owner/Admin recorded operational and project expenses."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app notifications for customers and admins."
+    },
+    "/businessSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Editable business settings, hours, SEO, and banners."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "System audit logs for admin/staff operations."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Editable testimonials shown in the showroom."
+    }
+  }
+}
